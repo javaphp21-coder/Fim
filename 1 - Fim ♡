@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - LOGBOOK</title>
+    <!-- Importando a variação ultra-bold (black 900) da fonte Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,300;0,400;0,600;1,900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0f0f12;
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: #16161a;
+            border-radius: 16px;
+            padding: 45px 35px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+            border: 1px solid #222227;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8b5cf6, #39ff14);
+        }
+
+        .logo-box {
+            margin-bottom: 25px;
+        }
+
+        /* Título com efeito small-caps manual: primeira letra grande, resto em caixa pequena */
+        .logo-box h1 {
+            font-family: 'Outfit', sans-serif;
+            font-style: italic;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            line-height: 1;
+            padding: 10px 0;
+            display: inline-block;
+            background: linear-gradient(135deg, #a78bfa 30%, #39ff14 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+            filter: drop-shadow(0px 4px 12px rgba(139, 92, 246, 0.3));
+        }
+
+        .logo-box h1 .letra-grande {
+            font-size: 3.6rem;
+            font-weight: 900;
+            vertical-align: baseline;
+        }
+
+        .logo-box h1 .letra-pequena {
+            font-size: 2.4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            vertical-align: baseline;
+        }
+
+        .logo-box p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            font-weight: 300;
+            font-style: normal;
+        }
+
+        .form-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #222227;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #64748b;
+            padding: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #8b5cf6;
+            border-bottom: 2px solid #8b5cf6;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            background-color: #0f0f12;
+            border: 2px solid #222227;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.25);
+        }
+
+        .input-field.erro {
+            border-color: #ff4d4d;
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.2);
+        }
+
+        .erro-msg {
+            color: #ff8080;
+            font-size: 0.78rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .erro-msg.visivel {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.6);
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .form-footer {
+            margin-top: 25px;
+        }
+
+        .form-footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .form-footer a:hover {
+            color: #39ff14;
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .mensagem-sucesso {
+            background-color: rgba(57, 255, 20, 0.08);
+            border: 1px solid #39ff14;
+            color: #39ff14;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            margin-bottom: 22px;
+            display: none;
+        }
+
+        .mensagem-sucesso.visivel {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo-box">
+            <h1><span class="letra-grande">L</span><span class="letra-pequena">og</span><span class="letra-grande">B</span><span class="letra-pequena">ook</span></h1>
+            <p>Sua estante virtual inteligente</p>
+        </div>
+
+        <div class="form-tabs">
+            <button class="tab-btn active" id="btn-login" onclick="mostrarLogin()">Entrar</button>
+            <button class="tab-btn" id="btn-cadastro" onclick="mostrarCadastro()">Criar Conta</button>
+        </div>
+
+        <div class="mensagem-sucesso" id="msg-sucesso"></div>
+
+        <!-- FORMULÁRIO DE LOGIN -->
+        <form id="form-login" novalidate>
+            <div class="form-group">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" class="input-field" placeholder="seu@email.com" required>
+                <div class="erro-msg" id="erro-login-email">Digite um e-mail válido.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="login-senha">Senha</label>
+                <input type="password" id="login-senha" class="input-field" placeholder="••••••••" required>
+                <div class="erro-msg" id="erro-login-senha">Digite sua senha.</div>
+            </div>
+
+            <button type="submit" class="btn-submit">Entrar na Conta</button>
+
+            <div class="form-footer">
+                <a href="#" onclick="event.preventDefault(); alert('Funcionalidade de recuperação de senha ainda não implementada.');">Esqueceu sua senha?</a>
+            </div>
+        </form>
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <form id="form-cadastro" class="hidden" novalidate>
+            <div class="form-group">
+                <label for="cad-nome">Nome Completo</label>
+                <input type="text" id="cad-nome" class="input-field" placeholder="Seu nome" required>
+                <div class="erro-msg" id="erro-cad-nome">Digite seu nome completo.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="cad-email">E-mail</label>
+                <input type="email" id="cad-email" class="input-field" placeholder="seu@email.com" required>
+                <div class="erro-msg" id="erro-cad-email">Digite um e-mail válido.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="cad-senha">Criar Senha</label>
+                <input type="password" id="cad-senha" class="input-field" placeholder="Mínimo 6 caracteres" required minlength="6">
+                <div class="erro-msg" id="erro-cad-senha">A senha deve ter pelo menos 6 caracteres.</div>
+            </div>
+
+            <button type="submit" class="btn-submit">Finalizar Cadastro</button>
+        </form>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('form-login');
+        const cadastroForm = document.getElementById('form-cadastro');
+        const btnLogin = document.getElementById('btn-login');
+        const btnCadastro = document.getElementById('btn-cadastro');
+        const msgSucesso = document.getElementById('msg-sucesso');
+
+        function mostrarLogin() {
+            loginForm.classList.remove('hidden');
+            cadastroForm.classList.add('hidden');
+            btnLogin.classList.add('active');
+            btnCadastro.classList.remove('active');
+            esconderMensagem();
+        }
+
+        function mostrarCadastro() {
+            cadastroForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+            btnCadastro.classList.add('active');
+            btnLogin.classList.remove('active');
+            esconderMensagem();
+        }
+
+        function mostrarMensagem(texto) {
+            msgSucesso.textContent = texto;
+            msgSucesso.classList.add('visivel');
+        }
+
+        function esconderMensagem() {
+            msgSucesso.classList.remove('visivel');
+        }
+
+        function validarEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function marcarErro(inputId, erroId, mostrar) {
+            const input = document.getElementById(inputId);
+            const erro = document.getElementById(erroId);
+            input.classList.toggle('erro', mostrar);
+            erro.classList.toggle('visivel', mostrar);
+        }
+
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            esconderMensagem();
+
+            const email = document.getElementById('login-email').value.trim();
+            const senha = document.getElementById('login-senha').value;
+
+            let valido = true;
+
+            if (!validarEmail(email)) {
+                marcarErro('login-email', 'erro-login-email', true);
+                valido = false;
+            } else {
+                marcarErro('login-email', 'erro-login-email', false);
+            }
+
+            if (senha.length === 0) {
+                marcarErro('login-senha', 'erro-login-senha', true);
+                valido = false;
+            } else {
+                marcarErro('login-senha', 'erro-login-senha', false);
+            }
+
+            if (valido) {
+                mostrarMensagem('Login efetuado com sucesso! Bem-vindo(a) de volta.');
+                loginForm.reset();
+            }
+        });
+
+        cadastroForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            esconderMensagem();
+
+            const nome = document.getElementById('cad-nome').value.trim();
+            const email = document.getElementById('cad-email').value.trim();
+            const senha = document.getElementById('cad-senha').value;
+
+            let valido = true;
+
+            if (nome.length === 0) {
+                marcarErro('cad-nome', 'erro-cad-nome', true);
+                valido = false;
+            } else {
+                marcarErro('cad-nome', 'erro-cad-nome', false);
+            }
+
+            if (!validarEmail(email)) {
+                marcarErro('cad-email', 'erro-cad-email', true);
+                valido = false;
+            } else {
+                marcarErro('cad-email', 'erro-cad-email', false);
+            }
+
+            if (senha.length < 6) {
+                marcarErro('cad-senha', 'erro-cad-senha', true);
+                valido = false;
+            } else {
+                marcarErro('cad-senha', 'erro-cad-senha', false);
+            }
+
+            if (valido) {
+                mostrarMensagem('Cadastro efetuado com sucesso! Sua conta foi criada.');
+                cadastroForm.reset();
+            }
+        });
+    </script>
+
+</body>
+</html>
